@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模拟支付 - 医疗问诊平台</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "微软雅黑", sans-serif;
+        }
+        body {
+            background-color: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .pay-container {
+            background-color: white;
+            width: 90%;
+            max-width: 400px;
+            padding: 30px 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .pay-title {
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .input-group {
+            margin-bottom: 25px;
+        }
+        .input-group label {
+            display: block;
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+        .input-group input {
+            width: 100%;
+            height: 45px;
+            padding: 0 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+        }
+        .input-group input:focus {
+            border-color: #2d8cf0;
+        }
+        .pay-btn {
+            width: 100%;
+            height: 50px;
+            background-color: #2d8cf0;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .pay-btn:hover {
+            background-color: #1c7ed6;
+        }
+        .success-page {
+            display: none;
+            text-align: center;
+            padding: 20px 0;
+        }
+        .success-icon {
+            font-size: 60px;
+            color: #52c41a;
+            margin-bottom: 20px;
+        }
+        .success-text {
+            font-size: 18px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <!-- 支付输入页面 -->
+    <div class="pay-container" id="payPage">
+        <div class="pay-title">医疗问诊费用支付</div>
+        <div class="input-group">
+            <label for="amount">请输入支付金额（元）</label>
+            <input type="number" id="amount" placeholder="例如：50.00" min="0.01" step="0.01">
+        </div>
+        <button class="pay-btn" onclick="submitPay()">立即支付</button>
+    </div>
+
+    <!-- 支付成功页面 -->
+    <div class="pay-container success-page" id="successPage">
+        <div class="success-icon">✓</div>
+        <div class="success-text" id="successMsg">支付成功！</div>
+    </div>
+
+    <script>
+        // 模拟支付提交逻辑
+        function submitPay() {
+            const amount = document.getElementById('amount').value.trim();
+            if (!amount || parseFloat(amount) <= 0) {
+                alert('请输入有效的支付金额');
+                return;
+            }
+            // 模拟支付加载（可选，增加真实感）
+            const payBtn = document.querySelector('.pay-btn');
+            payBtn.disabled = true;
+            payBtn.textContent = '支付中...';
+
+            // 延迟1秒显示成功页面（模拟网络请求）
+            setTimeout(() => {
+                document.getElementById('payPage').style.display = 'none';
+                document.getElementById('successPage').style.display = 'block';
+                document.getElementById('successMsg').textContent = `¥${amount} 支付成功！`;
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
